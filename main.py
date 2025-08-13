@@ -1,6 +1,14 @@
 import streamlit as st
 
-# 차시별 보상 목록
+st.set_page_config(page_title="수업 참여 보상", page_icon="🎁", layout="centered")
+
+st.title("🎯 수업 참여 보상 안내")
+st.write("수업에 적극적으로 참여한 학생들을 위한 보상 목록입니다.")
+
+# 차시 입력
+session = st.number_input("차시를 입력하세요 (1~16)", min_value=1, max_value=16, step=1)
+
+# 기본 보상 목록
 rewards = {
     1: "야구공(사인펜 포함, 사인 가능)",
     2: "프리미엄 초콜릿 세트",
@@ -20,10 +28,28 @@ rewards = {
     16: "우정 인증서(이름 기재 및 프레임 제공)"
 }
 
-st.title("수업 참여 보상 안내")
-
-session = st.number_input("차시를 입력하세요 (1~16)", min_value=1, max_value=16, step=1)
+# 게임, 간식 옵션
+games = ["피파 온라인", "리그 오브 레전드", "배틀그라운드", "마인크래프트", "스플래툰"]
+snacks = ["감자칩", "초콜릿", "젤리", "팝콘", "비스킷"]
 
 if session in rewards:
-    st.subheader(f"{session}차시 보상")
-    st.write(rewards[session])
+    st.subheader(f"📌 {session}차시 보상")
+    st.write(f"기본 보상: **{rewards[session]}**")
+
+    # 게임 선택
+    st.markdown("**🎮 게임 중 하나를 선택하세요:**")
+    selected_game = st.selectbox("게임 선택", games)
+    st.success(f"선택한 게임: {selected_game}")
+
+    # 간식 선택
+    st.markdown("**🍫 간식 중 하나를 선택하세요:**")
+    selected_snack = st.selectbox("간식 선택", snacks)
+    st.success(f"선택한 간식: {selected_snack}")
+
+    # 상품권 선택 여부 (상품권인 경우만)
+    if "상품권" in rewards[session]:
+        st.markdown("**🎟 상품권 수령 여부를 선택하세요:**")
+        voucher_choice = st.radio("상품권 수령 여부", ["수령", "미수령"], horizontal=True)
+        st.info(f"상품권 {voucher_choice} 선택하셨습니다.")
+
+st.caption("※ 실제 보상은 상황에 따라 변경될 수 있습니다.")
